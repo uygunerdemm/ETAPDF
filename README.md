@@ -1,24 +1,42 @@
 # ETAPDF
 
-[Türkçe](README.tr.md) · Version 1.0.0 · [GPL-3.0-only](LICENSE)
+🇹🇷 **Türkçe** | 🇬🇧 [English](README.en.md)
 
-I built ETAPDF for teachers who had to plug a keyboard into an interactive whiteboard just to exit full screen. The toolbar stays visible, so you can leave full screen, change pages or zoom with a tap.
+Sürüm 1.0.0 · [GPL-3.0-only](LICENSE)
 
-ETAPDF is an independent project for Pardus ETAP and Debian. The interface is in Turkish.
+## 📥 İndirme ve Kurulum
 
-## Using ETAPDF in class
+[![DEB Paketini İndir](https://img.shields.io/badge/DEB_Paketini_İndir-v1.0.0-2ea44f?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.0.0/ETAPDF_1.0.0-1_amd64.deb)
 
-- Tap **PDF Aç** to open a document. Use **←**, **→** or **↓** to move the toolbar to the left, right or bottom edge.
-- Tap the page counter to enter a page number on the numeric keypad.
-- Use **+** and **−** to zoom, **Sığdır** to fit the page and **Genişlik** to fit the width. **Kilitle** locks scrolling.
-- Tap **Ara** to search and step through highlighted matches. Scans need a text layer. The **Klavye** button opens ETA Klavye if installed.
-- Tap **Döndür** to rotate one page or all pages in 90° steps. **Tamam** keeps the changes for the current session. **X** cancels changes made since the dialog opened.
+**[ETAPDF_1.0.0-1_amd64.deb](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.0.0/ETAPDF_1.0.0-1_amd64.deb)**
 
-**Saving rotations** requires qpdf. Save a separate copy to preserve the original. If you explicitly confirm overwriting an existing file, ETAPDF replaces it. After a successful save, the saved document opens at the same page and zoom level.
+Pardus ETAP ve Debian için 64 bit (amd64) kurulum paketi.
 
-## Build from source
+İndirdiğiniz `.deb` dosyasına çift tıklayarak paket yöneticisi üzerinden kurulumu gerçekleştirebilirsiniz.
 
-Run these commands from the project root on Pardus ETAP or Debian.
+[Tüm sürümleri görüntüle](https://github.com/uygunerdemm/ETAPDF/releases)
+
+---
+
+## ETAPDF Hakkında
+
+Tahtada tam ekrandan çıkmak için klavye takmak zorunda kalıyorduk. Bunun için PDF kontrollerini tam ekranda da görünür tutan ETAPDF’yi geliştirdim. Tek dokunuşla tam ekrandan çıkabilir, sayfa değiştirebilir veya bir soruyu büyütebilirsiniz.
+
+ETAPDF, Pardus ETAP ve Debian için geliştirdiğim bağımsız bir projedir. Arayüz Türkçedir.
+
+## Sınıfta kullanım
+
+- **PDF Aç** ile belgeyi açın. Araç çubuğunu **←** ile sola, **→** ile sağa, **↓** ile alta taşıyın.
+- Sayfa sayacına dokunun. Açılan sayısal tuş takımında sayfa numarasını girip **Git** düğmesine dokunun.
+- **+** ve **−** ile yakınlaştırma oranını değiştirin. **Sığdır** sayfanın tamamını gösterir. **Genişlik** sayfayı ekran genişliğine uyarlar. **Kilitle** kaydırmayı durdurur.
+- **Ara** ile metin arayın ve vurgulanan sonuçlar arasında gezinin. Taranmış belgelerde arama için metin katmanı gerekir. **Klavye** düğmesi, kuruluysa ETA Klavye’yi açar.
+- **Döndür** ile bir sayfayı veya tüm belgeyi 90° adımlarla döndürün. **Tamam** değişiklikleri o oturumda korur. **X** pencereyi açtığınızdan beri yaptığınız dönüşleri geri alır.
+
+**Döndürülmüş PDF olarak kaydet** işlemi için qpdf gerekir. Orijinali korumak için farklı bir dosya adı seçin. Mevcut bir dosyanın üzerine yazmayı onaylarsanız o dosyanın içeriği değişir. Başarılı kayıttan sonra kaydedilen belge aynı sayfada ve aynı yakınlaştırma oranıyla açılır.
+
+## Kaynak koddan derleme
+
+Pardus ETAP veya Debian’da proje klasörünü uçbirimde açıp aşağıdaki komutları çalıştırın.
 
 ```bash
 sudo apt install build-essential cmake pkg-config qt6-base-dev libpoppler-qt6-dev qpdf
@@ -27,14 +45,14 @@ cmake --build build -j2
 ./build/etapdf
 ```
 
-The application uses C++17, Qt 6 Widgets, Qt Concurrent and Poppler Qt6. ETA Klavye is optional. To open a file directly, run `./build/etapdf "lesson.pdf"`.
+Uygulama C++17, Qt 6 Widgets, Qt Concurrent ve Poppler Qt6 kullanır. ETA Klavye isteğe bağlıdır. Belirli bir dosyayı doğrudan açmak için `./build/etapdf "ders.pdf"` komutunu kullanabilirsiniz.
 
-## Feedback
+## Geri bildirim
 
-When reporting a problem, include the ETAPDF version, operating system, screen resolution, input method and steps to reproduce it. Remove student information from screenshots and sample documents.
+Sorun bildirirken ETAPDF sürümünü, işletim sistemini, ekran çözünürlüğünü, dokunmatik ekran mı fare mi kullandığınızı ve sorunu oluşturan adımları belirtin. Ekran görüntüleri ve örnek belgelerdeki öğrenci bilgilerini paylaşmadan önce kaldırın.
 
-## Developer and license
+## Geliştirici ve lisans
 
-Erdem Uygun ([@uygunerdemm](https://github.com/uygunerdemm)). Developed with AI assistance.
+Erdem Uygun ([@uygunerdemm](https://github.com/uygunerdemm)). Yapay zekâ desteğiyle geliştirilmiştir.
 
-Licensed under the [GNU General Public License, version 3 only](LICENSE).
+[GNU Genel Kamu Lisansı, yalnızca sürüm 3](LICENSE) kapsamında lisanslanmıştır.
