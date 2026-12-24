@@ -1,0 +1,44 @@
+# Derleme dosyaları
+/build/
+*.o
+*.a
+*.so
+CMakeCache.txt
+CMakeFiles/
+
+# Yedekler ve arşivler
+/backup/
+*.zip
+*.tar.gz
+*.tar.xz
+*.7z
+
+# Kurulum paketleri
+*.deb
+
+# Yerel proje belgeleri
+/PROJECT_CONTEXT.md
+/PROGRESS.md
+/DECISIONS.md
+/HANDOFF.md
+
+# Tanıtım görselleri
+/ETAPDF-gercek-arayuz-*.png
+
+# Geçici dosyalar
+*.log
+*.tmp
+*.bak
+*~
+.cache/
+
+# Editör ayarları
+.vscode/
+.idea/
+*.user
+
+# Gizli bilgiler
+.env
+.env.*
+*.pem
+*.key

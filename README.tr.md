@@ -1,0 +1,40 @@
+# ETAPDF
+
+[English](README.md) · Sürüm 1.0.0 · [GPL-3.0-only](LICENSE)
+
+Tahtada tam ekrandan çıkmak için klavye takmak zorunda kalıyorduk. Bunun için PDF kontrollerini tam ekranda da görünür tutan ETAPDF’yi geliştirdim. Tek dokunuşla tam ekrandan çıkabilir, sayfa değiştirebilir veya bir soruyu büyütebilirsiniz.
+
+ETAPDF, Pardus ETAP ve Debian için geliştirdiğim bağımsız bir projedir. Arayüz Türkçedir.
+
+## Sınıfta kullanım
+
+- **PDF Aç** ile belgeyi açın. Araç çubuğunu **←** ile sola, **→** ile sağa, **↓** ile alta taşıyın.
+- Sayfa sayacına dokunun. Açılan sayısal tuş takımında sayfa numarasını girip **Git** düğmesine dokunun.
+- **+** ve **−** ile yakınlaştırma oranını değiştirin. **Sığdır** sayfanın tamamını gösterir. **Genişlik** sayfayı ekran genişliğine uyarlar. **Kilitle** kaydırmayı durdurur.
+- **Ara** ile metin arayın ve vurgulanan sonuçlar arasında gezinin. Taranmış belgelerde arama için metin katmanı gerekir. **Klavye** düğmesi, kuruluysa ETA Klavye’yi açar.
+- **Döndür** ile bir sayfayı veya tüm belgeyi 90° adımlarla döndürün. **Tamam** değişiklikleri o oturumda korur. **X** pencereyi açtığınızdan beri yaptığınız dönüşleri geri alır.
+
+**Döndürülmüş PDF olarak kaydet** işlemi için qpdf gerekir. Orijinali korumak için farklı bir dosya adı seçin. Mevcut bir dosyanın üzerine yazmayı onaylarsanız o dosyanın içeriği değişir. Başarılı kayıttan sonra kaydedilen belge aynı sayfada ve aynı yakınlaştırma oranıyla açılır.
+
+## Kaynak koddan derleme
+
+Pardus ETAP veya Debian’da proje klasörünü uçbirimde açıp aşağıdaki komutları çalıştırın.
+
+```bash
+sudo apt install build-essential cmake pkg-config qt6-base-dev libpoppler-qt6-dev qpdf
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j2
+./build/etapdf
+```
+
+Uygulama C++17, Qt 6 Widgets, Qt Concurrent ve Poppler Qt6 kullanır. ETA Klavye isteğe bağlıdır. Belirli bir dosyayı doğrudan açmak için `./build/etapdf "ders.pdf"` komutunu kullanabilirsiniz.
+
+## Geri bildirim
+
+Sorun bildirirken ETAPDF sürümünü, işletim sistemini, ekran çözünürlüğünü, dokunmatik ekran mı fare mi kullandığınızı ve sorunu oluşturan adımları belirtin. Ekran görüntüleri ve örnek belgelerdeki öğrenci bilgilerini paylaşmadan önce kaldırın.
+
+## Geliştirici ve lisans
+
+Erdem Uygun ([@uygunerdemm](https://github.com/uygunerdemm)). Yapay zekâ desteğiyle geliştirilmiştir.
+
+[GNU Genel Kamu Lisansı, yalnızca sürüm 3](LICENSE) kapsamında lisanslanmıştır.
