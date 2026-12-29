@@ -18,6 +18,8 @@ Pardus ETAP ve Debian için 64 bit (amd64) kurulum paketi.
 
 ---
 
+![ETAPDF’de açık bir geometri sorusu ve ekranın altındaki dokunmatik araç çubuğu](docs/etapdf-1.1.0.png)
+
 ## ETAPDF Hakkında
 
 Tahtada tam ekrandan çıkmak için klavye takmak zorunda kalıyorduk. Bunun için PDF kontrollerini tam ekranda da görünür tutan ETAPDF’yi geliştirdim. Tek dokunuşla tam ekrandan çıkabilir, sayfa değiştirebilir veya bir soruyu büyütebilirsiniz.

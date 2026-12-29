@@ -18,6 +18,8 @@ Double-click the downloaded `.deb` file to install it using your graphical packa
 
 ---
 
+![ETAPDF displaying a geometry exercise with the touch toolbar along the bottom](docs/etapdf-1.1.0.png)
+
 ## About ETAPDF
 
 I built ETAPDF for teachers who had to plug a keyboard into an interactive whiteboard just to exit full screen. The toolbar stays visible, so you can leave full screen, change pages or zoom with a tap.
