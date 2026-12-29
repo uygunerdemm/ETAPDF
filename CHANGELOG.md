@@ -1,5 +1,10 @@
 # ETAPDF changelog · Sürüm geçmişi
 
+## 1.1.0
+
+- PDF’yi yeniden açarken ilk sayfadan veya son görüntülenen sayfadan başlayabilirsiniz. Sayfa numarası her kullanıcı hesabı ve dosya yolu için ayrı tutulur.
+- When reopening a PDF, start over or resume from the last viewed page. Positions are stored separately for each user account and file path.
+
 ## 1.0.0
 
 ### First public version

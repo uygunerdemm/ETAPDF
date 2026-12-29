@@ -2,13 +2,13 @@
 
 🇹🇷 [Türkçe](README.md) | 🇬🇧 **English**
 
-Version 1.0.0 · [GPL-3.0-only](LICENSE)
+Version 1.1.0 · [GPL-3.0-only](LICENSE)
 
 ## 📥 Download and Installation
 
-[![Download DEB Package](https://img.shields.io/badge/Download_DEB_Package-v1.0.0-2ea44f?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.0.0/ETAPDF_1.0.0-1_amd64.deb)
+[![Download DEB Package](https://img.shields.io/badge/Download_DEB_Package-v1.1.0-2ea44f?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.1.0/ETAPDF_1.1.0-1_amd64.deb)
 
-**[ETAPDF_1.0.0-1_amd64.deb](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.0.0/ETAPDF_1.0.0-1_amd64.deb)**
+**[ETAPDF_1.1.0-1_amd64.deb](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.1.0/ETAPDF_1.1.0-1_amd64.deb)**
 
 64-bit (amd64) installation package for Pardus ETAP and Debian.
 
@@ -23,6 +23,12 @@ Double-click the downloaded `.deb` file to install it using your graphical packa
 I built ETAPDF for teachers who had to plug a keyboard into an interactive whiteboard just to exit full screen. The toolbar stays visible, so you can leave full screen, change pages or zoom with a tap.
 
 ETAPDF is an independent project for Pardus ETAP and Debian. The interface is in Turkish.
+
+## Resume reading
+
+If you closed a PDF on page 120, choose **Baştan Başla** (start over) or **Kaldığın Yerden Devam Et** (resume) when you reopen it. No prompt appears on the first visit or if you left the document on page one.
+
+ETAPDF saves only the last displayed page number locally for each operating system account. Teachers sharing an account share the same reading position. Moving or renaming a PDF makes it a new document to ETAPDF. The PDF itself stays unchanged.
 
 ## Using ETAPDF in class
 

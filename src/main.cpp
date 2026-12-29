@@ -38,6 +38,7 @@ struct Result {
     QImage image;
     QString error;
     int count = 0;
+    int resumePage = 0;
 };
 
 class Reader : public QWidget {
@@ -85,6 +86,49 @@ class Reader : public QWidget {
     quint64 generation = 0;
     quint64 active = 0;
 
+    QSettings positions{QSettings::IniFormat, QSettings::UserScope,
+                        "ETAPDF", "pages"};
+    QString positionKey;
+
+    void setDocumentPath(const QString &file) {
+        path = file;
+        const auto name = QFileInfo(file).absoluteFilePath().toUtf8();
+        positionKey = QString::fromLatin1(
+            QCryptographicHash::hash(name,QCryptographicHash::Sha256).toHex());
+    }
+
+    bool askToResume(int number) {
+        QDialog dialog(this);
+        dialog.setWindowTitle("Kaldığın yerden devam et");
+        auto layout = new QVBoxLayout(&dialog);
+        layout->setContentsMargins(24,24,24,24);
+        layout->setSpacing(20);
+        auto title = new QLabel(&dialog);
+        title->setTextFormat(Qt::PlainText);
+        title->setText(title->fontMetrics().elidedText(
+            QFileInfo(path).fileName(),Qt::ElideMiddle,490));
+        title->setAlignment(Qt::AlignCenter);
+        layout->addWidget(title);
+        auto question = new QLabel(
+            QString("En son %1. sayfada kaldınız.\nNereden başlamak istersiniz?").arg(number));
+        question->setAlignment(Qt::AlignCenter);
+        question->setStyleSheet("font-size:21px; font-weight:600;");
+        layout->addWidget(question);
+        auto buttons = new QHBoxLayout;
+        auto start = new QPushButton("Baştan Başla");
+        auto resume = new QPushButton("Kaldığın Yerden Devam Et");
+        start->setMinimumWidth(175);
+        resume->setMinimumWidth(295);
+        resume->setObjectName("full");
+        resume->setDefault(true);
+        buttons->addWidget(start);
+        buttons->addWidget(resume);
+        layout->addLayout(buttons);
+        connect(start,&QPushButton::clicked,&dialog,&QDialog::reject);
+        connect(resume,&QPushButton::clicked,&dialog,&QDialog::accept);
+        return dialog.exec()==QDialog::Accepted;
+    }
+
     void controls() {
         if (rotateButton)
             rotateButton->setEnabled(pages > 0);
@@ -118,6 +162,7 @@ class Reader : public QWidget {
         auto doc = document;
         auto file = path;
         int index = page;
+        const int saved = doc ? 0 : positions.value(positionKey,0).toInt();
         double factor = zoom;
         bool useWidth = widthMode;
         int rotation = (documentRotation +
@@ -125,7 +170,7 @@ class Reader : public QWidget {
         QSize size = area->maximumViewportSize();
 
         watcher.setFuture(QtConcurrent::run(
-            [doc,file,index,factor,size,useWidth,rotation]() mutable {
+            [doc,file,index,factor,size,useWidth,rotation,saved]() mutable {
                 Result r;
                 if (!doc) {
                     doc = PDF(Poppler::Document::load(file));
@@ -139,6 +184,11 @@ class Reader : public QWidget {
 
                 r.doc = doc;
                 r.count = doc->numPages();
+                // Ask only after validating the PDF, before rendering either page.
+                if (saved > 1 && saved <= r.count) {
+                    r.resumePage = saved;
+                    return r;
+                }
                 auto current = doc->page(index);
                 if (!current) {
                     r.error = "Sayfa açılamadı.";
@@ -193,6 +243,15 @@ class Reader : public QWidget {
 
         if (active == generation) {
             document = r.doc;
+            if (r.resumePage) {
+                // Prevent resize events in the modal loop from starting a render.
+                busy = true;
+                page = askToResume(r.resumePage) ? r.resumePage-1 : 0;
+                busy = false;
+                pages = r.count;
+                request();
+                return;
+            }
             pages = r.count;
             controls();
 
@@ -251,6 +310,13 @@ class Reader : public QWidget {
 
                 canvas->setPixmap(QPixmap::fromImage(r.image));
                 canvas->resize(r.image.size());
+                // Only remember a page that was actually displayed.
+                if (page == 0) {
+                    if (positions.contains(positionKey))
+                        positions.remove(positionKey);
+                } else if (positions.value(positionKey).toInt() != page+1) {
+                    positions.setValue(positionKey,page+1);
+                }
 
                 if (centered) {
                     h->setValue(h->maximum()/2);
@@ -898,7 +964,7 @@ class Reader : public QWidget {
             searchBar->hide();
 
             document = *loaded;
-            path = output;
+            setDocumentPath(output);
             pages = document->numPages();
             page = std::clamp(savedPage,0,pages-1);
 
@@ -1290,7 +1356,7 @@ public:
         documentRotation = 0;
         pageRotations.clear();
         document.reset();
-        path = file;
+        setDocumentPath(file);
         stack->setCurrentWidget(area);
         page = pages = 0;
         zoom = 1;
@@ -1305,6 +1371,7 @@ public:
     }
 
     Reader() {
+        positions.setFallbacksEnabled(false);
         setWindowTitle("ETAPDF");
         resize(1200,720);
         setMinimumSize(900,480);
@@ -1572,7 +1639,7 @@ public:
 int main(int argc,char **argv) {
     QApplication app(argc,argv);
     app.setApplicationName("ETAPDF");
-    app.setApplicationVersion("1.0.0");
+    app.setApplicationVersion("1.1.0");
     app.setStyle("Fusion");
     Reader reader;
     reader.showMaximized();

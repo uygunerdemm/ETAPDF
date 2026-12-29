@@ -2,13 +2,13 @@
 
 🇹🇷 **Türkçe** | 🇬🇧 [English](README.en.md)
 
-Sürüm 1.0.0 · [GPL-3.0-only](LICENSE)
+Sürüm 1.1.0 · [GPL-3.0-only](LICENSE)
 
 ## 📥 İndirme ve Kurulum
 
-[![DEB Paketini İndir](https://img.shields.io/badge/DEB_Paketini_İndir-v1.0.0-2ea44f?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.0.0/ETAPDF_1.0.0-1_amd64.deb)
+[![DEB Paketini İndir](https://img.shields.io/badge/DEB_Paketini_İndir-v1.1.0-2ea44f?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.1.0/ETAPDF_1.1.0-1_amd64.deb)
 
-**[ETAPDF_1.0.0-1_amd64.deb](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.0.0/ETAPDF_1.0.0-1_amd64.deb)**
+**[ETAPDF_1.1.0-1_amd64.deb](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.1.0/ETAPDF_1.1.0-1_amd64.deb)**
 
 Pardus ETAP ve Debian için 64 bit (amd64) kurulum paketi.
 
@@ -23,6 +23,12 @@ Pardus ETAP ve Debian için 64 bit (amd64) kurulum paketi.
 Tahtada tam ekrandan çıkmak için klavye takmak zorunda kalıyorduk. Bunun için PDF kontrollerini tam ekranda da görünür tutan ETAPDF’yi geliştirdim. Tek dokunuşla tam ekrandan çıkabilir, sayfa değiştirebilir veya bir soruyu büyütebilirsiniz.
 
 ETAPDF, Pardus ETAP ve Debian için geliştirdiğim bağımsız bir projedir. Arayüz Türkçedir.
+
+## Kaldığınız yerden devam edin
+
+Bir PDF’yi 120. sayfada kapattıysanız yeniden açtığınızda **Baştan Başla** veya **Kaldığın Yerden Devam Et** seçeneğine dokunun. Belgeyi ilk kez açıyorsanız veya ilk sayfada bıraktıysanız soru gösterilmez.
+
+ETAPDF yalnızca son görüntülenen sayfa numarasını bilgisayardaki kullanıcı hesabına kaydeder. Aynı hesabı kullanan öğretmenler bu kaydı paylaşır. Dosyanın adını veya konumunu değiştirirseniz ETAPDF onu yeni bir belge olarak açar. PDF dosyası değişmez.
 
 ## Sınıfta kullanım
 
