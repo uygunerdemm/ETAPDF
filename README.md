@@ -68,5 +68,3 @@ Aynı bilgisayar hesabını kullanan kişiler son sayfa bilgisini ortak kullanı
 ## Ekran Görüntüleri
 
 ![ETAPDF uygulama ekran görüntüsü](docs/etapdf-1.1.0.png)
-
-![ETAPDF uygulama ekran görüntüsü](docs/etapdf-1.1.0-arayuz.png)

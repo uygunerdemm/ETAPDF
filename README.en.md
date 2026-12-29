@@ -68,5 +68,3 @@ Users sharing the same computer account share the saved reading position. Renami
 ## Screenshots
 
 ![ETAPDF application screenshot](docs/etapdf-1.1.0.png)
-
-![ETAPDF application screenshot](docs/etapdf-1.1.0-arayuz.png)
