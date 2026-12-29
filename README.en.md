@@ -1,66 +1,65 @@
 # ETAPDF
 
-🇹🇷 [Türkçe](README.md) | 🇬🇧 **English**
+🇹🇷 [Türkçe](README.md) | 🇬🇧 English
 
-Version 1.1.0 · [GPL-3.0-only](LICENSE)
+![Version](https://img.shields.io/badge/Version-1.1.0-blue) [![License](https://img.shields.io/badge/License-GPL--3.0-green)](LICENSE)
+
+A free, open-source PDF reader designed for interactive whiteboards and touchscreens running Pardus ETAP and Debian. The application interface is in Turkish.
 
 ## 📥 Download and Installation
 
-[![Download DEB Package](https://img.shields.io/badge/Download_DEB_Package-v1.1.0-2ea44f?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.1.0/ETAPDF_1.1.0-1_amd64.deb)
+[**Download ETAPDF 1.1.0 – DEB package**](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.1.0/ETAPDF_1.1.0-1_amd64.deb)
 
-**[ETAPDF_1.1.0-1_amd64.deb](https://github.com/uygunerdemm/ETAPDF/releases/download/v1.1.0/ETAPDF_1.1.0-1_amd64.deb)**
+Double-click the downloaded file to install.
 
-64-bit (amd64) installation package for Pardus ETAP and Debian.
-
-Double-click the downloaded `.deb` file to install it using your graphical package manager, if available.
+**Supported systems:** Pardus ETAP and Debian (64-bit).
 
 [View all releases](https://github.com/uygunerdemm/ETAPDF/releases)
 
----
+## Features
 
-![ETAPDF displaying a geometry exercise with the touch toolbar along the bottom](docs/etapdf-1.1.0.png)
+- Touch-friendly Turkish interface
+- Full-screen operation without a keyboard
+- Accessible toolbar in full-screen mode
+- Movable toolbar on the left, right or bottom
+- Resume reading from the last viewed page
+- Direct page navigation
+- Zoom in and out
+- Fit page and fit width
+- Scroll lock
+- Text search
+- Rotate pages and save rotated PDFs
+- ETA Keyboard support
 
-## About ETAPDF
+## How to Use
 
-I built ETAPDF for teachers who had to plug a keyboard into an interactive whiteboard just to exit full screen. The toolbar stays visible, so you can leave full screen, change pages or zoom with a tap.
+- **PDF Aç:** Open a PDF document.
+- **Page counter:** Jump directly to a page.
+- **+ / −:** Zoom in or out.
+- **Sığdır / Genişlik:** Fit the page or width to the screen.
+- **Kilitle:** Lock scrolling.
+- **Ara:** Search for text within the document.
+- **Döndür:** Rotate a page or the entire document.
+- **Klavye:** Open ETA Keyboard if installed.
 
-ETAPDF is an independent project for Pardus ETAP and Debian. The interface is in Turkish.
+## Resume Reading
 
-## Resume reading
+When reopening a document, you can continue from the last viewed page or start over.
 
-If you closed a PDF on page 120, choose **Baştan Başla** (start over) or **Kaldığın Yerden Devam Et** (resume) when you reopen it. No prompt appears on the first visit or if you left the document on page one.
+Users sharing the same computer account share the saved reading position. Renaming or moving a document resets its saved position.
 
-ETAPDF saves only the last displayed page number locally for each operating system account. Teachers sharing an account share the same reading position. Moving or renaming a PDF makes it a new document to ETAPDF. The PDF itself stays unchanged.
+## Important Notes
 
-## Using ETAPDF in class
-
-- Tap **PDF Aç** to open a document. Use **←**, **→** or **↓** to move the toolbar to the left, right or bottom edge.
-- Tap the page counter to enter a page number on the numeric keypad.
-- Use **+** and **−** to zoom, **Sığdır** to fit the page and **Genişlik** to fit the width. **Kilitle** locks scrolling.
-- Tap **Ara** to search and step through highlighted matches. Scans need a text layer. The **Klavye** button opens ETA Klavye if installed.
-- Tap **Döndür** to rotate one page or all pages in 90° steps. **Tamam** keeps the changes for the current session. **X** cancels changes made since the dialog opened.
-
-**Saving rotations** requires qpdf. Save a separate copy to preserve the original. If you explicitly confirm overwriting an existing file, ETAPDF replaces it. After a successful save, the saved document opens at the same page and zoom level.
-
-## Build from source
-
-Run these commands from the project root on Pardus ETAP or Debian.
-
-```bash
-sudo apt install build-essential cmake pkg-config qt6-base-dev libpoppler-qt6-dev qpdf
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j2
-./build/etapdf
-```
-
-The application uses C++17, Qt 6 Widgets, Qt Concurrent and Poppler Qt6. ETA Klavye is optional. To open a file directly, run `./build/etapdf "lesson.pdf"`.
+- Scanned PDF documents require a text layer for text search.
+- Saving rotated PDFs requires qpdf.
+- Save rotated PDFs under a different filename to preserve the original document.
 
 ## Feedback
 
-When reporting a problem, include the ETAPDF version, operating system, screen resolution, input method and steps to reproduce it. Remove student information from screenshots and sample documents.
+[Report a bug or suggest an improvement](https://github.com/uygunerdemm/ETAPDF/issues)
 
-## Developer and license
+---
 
-Erdem Uygun ([@uygunerdemm](https://github.com/uygunerdemm)). Developed with AI assistance.
+[Erdem Uygun](https://github.com/uygunerdemm) · Developed with AI assistance.
 
-Licensed under the [GNU General Public License, version 3 only](LICENSE).
+[GPL-3.0-only License](LICENSE)
