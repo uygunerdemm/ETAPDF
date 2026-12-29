@@ -63,3 +63,10 @@ Aynı bilgisayar hesabını kullanan kişiler son sayfa bilgisini ortak kullanı
 [Erdem Uygun](https://github.com/uygunerdemm) · Yapay zekâ desteğiyle geliştirilmiştir.
 
 [GPL-3.0-only Lisansı](LICENSE)
+
+
+## Ekran Görüntüleri
+
+![ETAPDF uygulama ekran görüntüsü](docs/etapdf-1.1.0.png)
+
+![ETAPDF uygulama ekran görüntüsü](docs/etapdf-1.1.0-arayuz.png)

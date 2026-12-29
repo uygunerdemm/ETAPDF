@@ -63,3 +63,10 @@ Users sharing the same computer account share the saved reading position. Renami
 [Erdem Uygun](https://github.com/uygunerdemm) · Developed with AI assistance.
 
 [GPL-3.0-only License](LICENSE)
+
+
+## Screenshots
+
+![ETAPDF application screenshot](docs/etapdf-1.1.0.png)
+
+![ETAPDF application screenshot](docs/etapdf-1.1.0-arayuz.png)
